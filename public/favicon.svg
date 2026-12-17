@@ -1,12 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <style>
-    .favicon-text {
-      font-family: 'Brush Script MT', cursive;
-      font-size: 40px;
-      fill: white;
-      text-anchor: middle;
-      dominant-baseline: central;
-    }
-  </style>
-  <text x="50%" y="50%" class="favicon-text">SS</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#12252a" rx="14"/><path d="M32 7v50M7 32h50M15 15l34 34M15 49l34-34" stroke="#66dae6" stroke-width="6"/></svg>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Sitemap: https://siddharth-sheth.vercel.app/sitemap.xml
