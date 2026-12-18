@@ -1,4 +1,4 @@
-import { ArrowDownRight, FileText } from 'lucide-react'
+import { ArrowDownRight, FileText, MapPin } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { LazyMotion, domAnimation, m as Motion, useReducedMotion } from 'framer-motion'
 import { profile } from '../assets/portfolioData.json'
@@ -7,46 +7,43 @@ import { Socials } from './Shared'
 function Portrait() {
   const reduced = useReducedMotion()
   return (
-    <div className="portrait">
-      <LazyMotion features={domAnimation}>
-        <Motion.figure
-          className="print"
-          initial={reduced ? false : { rotate: 9, y: -15 }}
-          animate={{ rotate: 5, y: 0 }}
-          transition={{ type: 'spring', stiffness: 95, damping: 12 }}
-          whileHover={reduced ? undefined : { rotate: 1, y: -5 }}
-        >
-          <div className="portrait-crop">
-            <img
-              src="/siddharth.png"
-              width="691"
-              height="1011"
-              fetchPriority="high"
-              alt={profile.name}
-            />
-            <svg className="rays" aria-hidden="true" viewBox="0 0 70 63">
-              <path d="M4 40l25 9 M18 11q12 12 23 26 M51 5l5 23" />
-            </svg>
-          </div>
-          <figcaption>
-            {profile.location}
-            <svg viewBox="0 0 100 32" aria-hidden="true">
-              <path d="M2 20Q42 11 96 13Q32 17 19 26Q60 20 88 23" />
-            </svg>
-          </figcaption>
-        </Motion.figure>
-      </LazyMotion>
-      <svg viewBox="0 0 69 82" className="spark" aria-hidden="true">
-        <path d="M25 15Q25 40 4 43Q24 45 26 68Q28 46 46 42Q28 40 25 15ZM49 3Q48 16 38 18Q49 19 50 32Q51 20 62 17Q51 17 49 3Z" />
-      </svg>
-      <svg viewBox="0 0 200 160" className="plane" aria-hidden="true">
-        <path className="trail" d="M196 100C126 168 26 129 63 88C92 55 113 147 69 130Q36 118 36 70" />
-        <g>
-          <path d="M4 36L95 4L50 79L39 53L23 68L24 46Z" fill="var(--paper)" />
-          <path d="M24 46L95 4L39 53L23 68Z" fill="var(--disc)" />
-        </g>
-      </svg>
-    </div>
+    <figure className="portrait">
+      <div className="portrait-art">
+        <LazyMotion features={domAnimation}>
+          <Motion.svg
+            viewBox="0 0 440 440"
+            aria-hidden="true"
+            initial={reduced ? false : { rotate: -14 }}
+            animate={{ rotate: 0 }}
+            transition={{ duration: 1.1, ease: 'easeOut' }}
+          >
+            <defs>
+              <pattern id="screen" width="5" height="5" patternUnits="userSpaceOnUse">
+                <circle cx="2.5" cy="2.5" r="1.15" fill="var(--ink)" />
+              </pattern>
+              <linearGradient id="fade" x2="0" y2="1">
+                <stop stopColor="white" stopOpacity="0" />
+                <stop offset="1" stopColor="white" />
+              </linearGradient>
+              <mask id="shade">
+                <rect width="440" height="440" fill="url(#fade)" />
+              </mask>
+            </defs>
+            <circle cx="220" cy="220" r="178" fill="var(--disc)" />
+            <circle cx="220" cy="220" r="178" fill="url(#screen)" mask="url(#shade)" />
+            <g fill="none" stroke="currentColor">
+              <circle cx="220" cy="220" r="196" opacity=".55" />
+              <circle cx="220" cy="220" r="206" strokeDasharray="1 7.09" strokeWidth="5" />
+              <path d="M1 220h56m326 0h56M220 1v44" />
+              <path d="M24 31h14m-7-7v14m371-7h14m-7-7v14" />
+              <path d="M50 122A196 196 0 0 1 122 50M390 122A196 196 0 0 1 416 220" strokeWidth="4" />
+            </g>
+          </Motion.svg>
+        </LazyMotion>
+        <img src="/siddharth.png" width="691" height="1011" fetchPriority="high" alt={profile.name} />
+      </div>
+      <figcaption><MapPin aria-hidden="true" size={15} />{profile.location}</figcaption>
+    </figure>
   )
 }
 
