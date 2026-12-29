@@ -1,4 +1,4 @@
-import { ArrowRight, Server, CreditCard, Network } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { External, Tags } from './Shared'
 
@@ -22,32 +22,6 @@ export function ProjectLinks({ project, detail = false }) {
   )
 }
 
-function Architecture() {
-  return (
-    <figure className="architecture">
-      <div>
-        <Network />
-        Control-plane API
-      </div>
-      <div className="workload">
-        <span>
-          <Server />
-          Order
-        </span>
-        <span>
-          HTTP
-          <ArrowRight />
-        </span>
-        <span>
-          <CreditCard />
-          Payment
-        </span>
-      </div>
-      <figcaption>Go services · Simulated workload</figcaption>
-    </figure>
-  )
-}
-
 export function Screenshot({ image, ...props }) {
   return (
     <img
@@ -68,7 +42,16 @@ export default function ProjectCard({ project: p }) {
   return (
     <article className={'project ' + (building ? 'building' : '')}>
       {p.id === 'chaospilot' ? (
-        <Architecture />
+        <Link to="/project/chaospilot" className="cp-preview">
+          <img
+            src="/chaospilot-overview.png"
+            width="1440"
+            height="900"
+            loading="lazy"
+            alt="ChaosPilot Public Demo overview"
+          />
+          <span>Public Demo · historical replay</span>
+        </Link>
       ) : (
         p.gallery[0] && (
           <Link to={'/project/' + p.id} aria-label={'View ' + p.title} className="cover">

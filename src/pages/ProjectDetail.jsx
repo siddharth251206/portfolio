@@ -5,6 +5,7 @@ import { projects } from '../assets/portfolioData.json'
 import { External, Flow, Tags } from '../components/Shared'
 import StudyExample from '../components/StudyExample'
 import { ProjectLinks, Screenshot } from '../components/ProjectCard'
+import ChaosPilot from './ChaosPilot'
 import NotFound from './NotFound'
 
 function Gallery({ images }) {
@@ -60,32 +61,38 @@ export default function ProjectDetail() {
         <p className="lead">{p.description}</p>
         <Tags items={p.tech} />
         <ProjectLinks project={p} detail />
-        {study && (
-          <div className="opening">
-            <h2>{study.question}</h2>
-            <p>{study.constraint}</p>
-          </div>
-        )}
-        <h2>{building ? 'Built so far' : 'My contribution'}</h2>
-        <p>{p.contribution}</p>
-        <h2>{building ? 'Simulated request path' : 'How it works'}</h2>
-        <p>{p.decision}</p>
-        {study ? (
-          <>
-            <p>{study.tradeoff}</p>
-            {study.source && <External href={study.source}>Inspect the implementation</External>}
-            <StudyExample key={id} study={study} map={id === 'skybuddy'} />
-            <h2>{building ? 'Before automating recovery' : 'The tradeoff'}</h2>
-            <p>{study.lesson}</p>
-          </>
+        {id === 'chaospilot' ? (
+          <ChaosPilot project={p} />
         ) : (
-          <Flow steps={p.flow} />
+          <>
+            {study && (
+              <div className="opening">
+                <h2>{study.question}</h2>
+                <p>{study.constraint}</p>
+              </div>
+            )}
+            <h2>{building ? 'Built so far' : 'My contribution'}</h2>
+            <p>{p.contribution}</p>
+            <h2>{building ? 'Simulated request path' : 'How it works'}</h2>
+            <p>{p.decision}</p>
+            {study ? (
+              <>
+                <p>{study.tradeoff}</p>
+                {study.source && <External href={study.source}>Inspect the implementation</External>}
+                <StudyExample key={id} study={study} map={id === 'skybuddy'} />
+                <h2>{building ? 'Before automating recovery' : 'The tradeoff'}</h2>
+                <p>{study.lesson}</p>
+              </>
+            ) : (
+              <Flow steps={p.flow} />
+            )}
+            {p.gallery.length > 0 && <Gallery images={p.gallery} key={id} />}
+            <h2>{building ? 'Test coverage' : 'Outcome'}</h2>
+            <p>{p.result}</p>
+            <h2>{building ? 'Roadmap' : 'Limitations & next steps'}</h2>
+            <p>{p.next}</p>
+          </>
         )}
-        {p.gallery.length > 0 && <Gallery images={p.gallery} key={id} />}
-        <h2>{building ? 'Test coverage' : 'Outcome'}</h2>
-        <p>{p.result}</p>
-        <h2>{building ? 'Roadmap' : 'Limitations & next steps'}</h2>
-        <p>{p.next}</p>
       </article>
       <Link className="text-link" to="/#projects">
         <ArrowLeft size={18} />

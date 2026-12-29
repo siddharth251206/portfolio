@@ -23,7 +23,7 @@
   "about": {
     "paragraphs": [
       "I got into programming through web design. I still like getting an interface just right, but these days I spend more time on questions like what happens when a payment notification arrives twice, or how to trace an AI answer back to a specific rule.",
-      "Working on client software and AI systems gave me a reason to dig into those questions. Now I’m exploring how services fail through ChaosPilot, and helping other students at NIT Surat learn to test their own engineering decisions."
+      "Working on client software and AI systems gave me a reason to dig into those questions. I built ChaosPilot to study how failures travel between services and how to tell when a system has recovered. At NIT Surat, I help other students test their own engineering decisions."
     ]
   },
   "contacts": {
@@ -306,40 +306,45 @@
     {
       "id": "chaospilot",
       "title": "ChaosPilot",
-      "category": "Reliability engineering",
-      "status": "In development",
+      "category": "Reliability engineering · v1.0",
+      "status": "Shipped",
       "role": "Solo developer",
-      "dates": "Dec 2026 – Present",
+      "dates": "Dec 2026",
       "archive": false,
       "tech": [
         "Go",
-        "HTTP"
+        "Python",
+        "PostgreSQL",
+        "Prometheus",
+        "LangGraph",
+        "Docker",
+        "Next.js"
       ],
-      "description": "I’m building a controlled environment to study how a slow payment service affects an order and how to verify recovery.",
-      "decision": "The order service distinguishes downstream failures from timeouts and carries a request ID across the HTTP call.",
+      "description": "ChaosPilot detects failures in distributed services, uses AI to investigate them and verifies recovery against live telemetry.",
+      "decision": "In the chaos lab, recovery requires a policy check and operator approval. A browser simulator lets anyone explore the same failure modes.",
       "flow": [
-        "Order service",
-        "HTTP request",
-        "Payment service"
+        "Go Order Service",
+        "Toxiproxy",
+        "Go Payment Service"
       ],
-      "contribution": "I built a Go control-plane API and two simulated services. They expose health and readiness endpoints, write structured logs and shut down gracefully. The order and payment services form the current test workload.",
-      "result": "The repository includes service tests. There are no measured detection or recovery times yet.",
-      "next": "I plan to inject dependency faults with Toxiproxy, monitor SLOs with Prometheus and track incidents in PostgreSQL. The goal is a read-only Python and LangGraph investigation step, policy checks before any recovery action, and stability checks afterward. I’ll use Docker Compose to reproduce experiments.",
+      "contribution": "I built a seven-service Docker Compose lab around a single checkout request. The order service calls the payment service through Toxiproxy, where the experiment runner can delay or disconnect that call. The Next.js console runs separately.",
+      "result": "In experiment 019, 155.290 seconds elapsed from the start of fault injection to verified incident resolution. The total includes the wait for operator approval. The timings below show individual stages.",
+      "next": "This is a single-host lab. Production authentication, tenant isolation, Kubernetes and additional recovery actions are outside v1.0.",
       "study": {
-        "question": "When a payment times out, what can the order service actually tell us?",
-        "constraint": "An order depends on a second process. A slow response and an explicit failure can look identical to the caller. Before experimenting with recovery, I need a workload where I can tell those two cases apart.",
-        "tradeoff": "A timeout limits how long the caller waits. It says nothing about whether the payment service finished its work. I keep the downstream error and timeout paths distinct, and use request IDs in the logs to trace the call across both services.",
-        "lesson": "Replaying a request just because the caller stopped waiting could repeat an operation that already finished. Before adding automated actions, I want a way to verify the final state and a policy that defines which actions are safe.",
-        "example": "Follow one order",
+        "question": "How can every order succeed while checkout is failing its latency target?",
+        "constraint": "In experiment 022, all 275 orders returned HTTP 201. Yet the latency rule tripped in just over 23 seconds. The payment process could still be healthy while orders waited on the network. A status check alone would miss that delay.",
+        "tradeoff": "Go evaluates the same numerical rules on every pass. That keeps threshold decisions reproducible and reserves model calls for the harder question of what caused a confirmed anomaly.",
+        "lesson": "PostgreSQL keeps incident state, audit events and investigation jobs in one transaction boundary. On a single host, that avoids coordinating a separate queue with the database.",
+        "example": "What does a payment timeout tell us?",
         "scenarios": [
           {
-            "label": "Failure",
+            "label": "Explicit error",
             "steps": [
               "Order sent",
               "Payment error",
               "Failure reported"
             ],
-            "note": "A response arrived. Its explicit error gives the order service something concrete to report."
+            "note": "The dependency replied with an error. The order service can report the failure and log the request ID."
           },
           {
             "label": "Timeout",
@@ -348,11 +353,12 @@
               "Deadline passed",
               "Outcome unknown"
             ],
-            "note": "The caller stopped waiting. Check the downstream logs for the request ID before deciding whether a retry is safe."
+            "note": "The caller stopped waiting. The payment may still have completed. Retrying without checking could repeat the operation."
           }
         ]
       },
-      "gallery": []
+      "gallery": [],
+      "github": "https://github.com/siddharth251206/ChaosPilot"
     },
     {
       "id": "mindsettler",

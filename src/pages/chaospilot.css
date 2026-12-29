@@ -1,0 +1,210 @@
+.cp-preview,
+.cp-capture > a {
+  display: block;
+}
+.cp-preview img,
+.cp-capture img {
+  width: 100%;
+  border: 1px solid var(--line);
+  box-shadow: 4px 5px var(--line);
+}
+.cp-preview:hover,
+.cp-preview:focus-visible {
+  transform: translateY(-3px);
+}
+.cp-preview span,
+.cp-capture figcaption,
+.cp-comparison caption {
+  display: block;
+  margin-top: 14px;
+  font:
+    0.85rem/1.55 Type,
+    monospace;
+  color: var(--muted);
+}
+.cp-capture {
+  margin: 32px 0;
+}
+.cp-capture figcaption a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cp-capture > a {
+  cursor: zoom-in;
+}
+.cp-outcomes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding-block: 24px;
+  border-block: 1px dashed var(--muted);
+}
+.cp-outcomes div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.cp-outcomes dd {
+  font: 540 2.45rem/1 var(--serif);
+  color: var(--accent);
+}
+.cp-outcomes dt {
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+.cp-story p + p,
+.cp-story .text-link,
+.cp-story details + p {
+  margin-top: 16px;
+}
+.cp-story .inline-links .text-link {
+  margin-top: 0;
+}
+.cp-diagram {
+  border: 1px solid var(--line);
+  padding: 5%;
+  margin: 28px 0;
+  font-size: 1rem;
+}
+.cp-diagram .flow {
+  margin: 16px 0 24px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  box-shadow: 3px 3px var(--ink);
+  padding: 16px 8px;
+}
+.cp-diagram ol + ol li {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+.cp-diagram p {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  font-size: 0.92rem;
+}
+.cp-story p + details {
+  margin-top: 18px;
+}
+.cp-story details {
+  border-bottom: 1px solid var(--line);
+}
+.cp-story summary {
+  width: 100%;
+  justify-content: space-between;
+  padding: 16px 0;
+  font-size: 1.04rem;
+}
+.cp-story details[open] {
+  padding-bottom: 20px;
+}
+.cp-story details ul {
+  list-style: disc;
+  padding-left: 1.2em;
+}
+.cp-story details li + li {
+  margin-top: 10px;
+}
+.cp-timeline {
+  margin: 28px 0 28px 6px;
+}
+.cp-timeline li {
+  position: relative;
+  padding: 0 0 22px 24px;
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 6px;
+}
+.cp-timeline li:last-child {
+  padding-bottom: 0;
+}
+.cp-timeline li:not(:last-child)::before {
+  position: absolute;
+  content: '';
+  top: 0.85em;
+  bottom: -0.85em;
+  border-left: 1px solid var(--accent);
+}
+.cp-timeline li::after {
+  position: absolute;
+  content: '';
+  top: 0.55em;
+  left: -5px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--paper);
+}
+.cp-timeline strong {
+  font:
+    600 1rem/1.8 Type,
+    monospace;
+  color: var(--accent);
+}
+.cp-comparison {
+  width: 100%;
+  margin: 24px 0;
+  font-size: 1rem;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.cp-comparison caption {
+  display: table-caption;
+  text-align: left;
+  margin: 0 0 10px;
+}
+.cp-comparison :is(th, td) {
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.cp-comparison a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 720px) {
+  .cp-preview {
+    order: 1;
+  }
+  .cp-outcomes {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .cp-outcomes div {
+    display: grid;
+    grid-template-columns: 38% 1fr;
+    align-items: center;
+  }
+  .cp-outcomes dd {
+    grid-area: 1/1;
+    font-size: clamp(1.55rem, 6vw, 2rem);
+  }
+  .cp-diagram ol + ol li,
+  .cp-timeline li {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .cp-comparison {
+    font-size: clamp(0.78rem, 3.45vw, 0.98rem);
+    line-height: 1.5;
+  }
+  .cp-comparison :is(th, td) {
+    padding: 10px 2px;
+  }
+  .cp-comparison th:first-child {
+    width: 27%;
+  }
+  .cp-comparison td:nth-child(2),
+  .cp-comparison td:nth-child(3) {
+    white-space: nowrap;
+    padding-right: 6px;
+  }
+  .cp-comparison th:last-child {
+    width: 24%;
+  }
+}
