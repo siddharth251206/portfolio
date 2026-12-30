@@ -99,7 +99,7 @@
       "organization": "ACM NIT Surat Core Team",
       "role": "Developer",
       "dates": "May 2026 – Present",
-      "description": "Aayush Prasad and I built and maintain the chapter’s film-inspired website. I set up GitHub Actions for continuous integration and have contributed over 250 commits to the site.",
+      "description": "I designed the UI/UX for the entire ACM NIT Surat website and actively maintain it. My main development focus was the leaderboard, team finder and admin panel. I also developed APIs and contributed to the backend architecture.",
       "url": "https://acmnitsurat.in",
       "label": "Visit ACM NIT Surat"
     },
@@ -108,7 +108,7 @@
       "organization": "DotSlash 10.0",
       "role": "Website Developer",
       "dates": "2026 – Present",
-      "description": "I co-developed the live portal with Aayush Prasad for ACM NIT Surat’s upcoming 30-hour national hackathon with ASHINE and SVNIT.",
+      "description": "Co-developed the website for DotSlash 10.0, ACM NIT Surat’s 30-hour national hackathon.",
       "url": "https://hackatdotslash.co.in",
       "label": "Visit DotSlash"
     },
